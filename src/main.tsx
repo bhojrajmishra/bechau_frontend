@@ -7,6 +7,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./pages/login";
 import Register from "./pages/register";
 import SellPage from "./pages/sellPage";
+import ViewItem from "./pages/viewItem";
 
 createRoot(document.getElementById("root")!).render(
   <>
@@ -16,6 +17,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/login*" element={<Login />} />
         <Route path="/register*" element={<Register />} />
         <Route path="/sell*" element={<SellPage />} />
+        <Route path="/item/:id" element={<ViewItem />} />
       </Routes>
     </BrowserRouter>
   </>
