@@ -9,10 +9,30 @@ const Login = () => {
     "Click to Login to see message"
   );
 
+  const [errorMessagesEmail, setErrorMessagesEmail] = useState<string>("");
+  const [errorMessagesPassword, setErrorMessagesPassword] =
+    useState<string>("");
+
   const navigate = useNavigate();
   const handleClick = () => {
     const email = emailRef.current.value;
     const password = passwordRef.current.value;
+
+    if (email.length < 1) {
+      setErrorMessagesEmail("Email is required");
+    } else if (!email.includes("@")) {
+      setErrorMessagesEmail("Email is invalid");
+    } else {
+      setErrorMessagesEmail("");
+    }
+
+    if (password.length < 1) {
+      setErrorMessagesPassword("Password is required");
+    } else if (password.length < 6) {
+      setErrorMessagesPassword("Password must be at least 6 characters");
+    } else {
+      setErrorMessagesPassword("");
+    }
 
     if (email === "bhojrajmishra4@gmail.com" && password === "123456") {
       setLoginMessage("Login Successful");
@@ -46,6 +66,13 @@ const Login = () => {
           Email: <br />
           <button onClick={checkLogin}> Check Login</button>
           <input className="border-2 rounded" ref={emailRef} />
+          {errorMessagesEmail.length > 0 && (
+            <>
+              <div className="text-white-500 p-3 bg-red-500">
+                {errorMessagesEmail}{" "}
+              </div>
+            </>
+          )}
           <br />
           Password: <br />
           <input
@@ -53,6 +80,13 @@ const Login = () => {
             className="border-2 rounded"
             ref={passwordRef}
           />
+          {errorMessagesPassword.length > 0 && (
+            <>
+              <div className="text-white-500 p-3 bg-red-500">
+                {errorMessagesPassword}{" "}
+              </div>
+            </>
+          )}
           <div>
             <button
               type="submit"
