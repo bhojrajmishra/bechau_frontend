@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button, Form, Input } from "antd";
+import { Button, Form, Input, message, Spin } from "antd";
 
 const Login = () => {
   const emailRef = useRef<any>(null);
@@ -11,38 +11,8 @@ const Login = () => {
   );
 
   const navigate = useNavigate();
-  // const handleClick = () => {
-  //   const email = emailRef.current.value;
-  // //   const password = passwordRef.current.value;
 
-  //   if (email.length < 1) {
-  //     setErrorMessagesEmail("Email is required");
-  //   } else if (!email.includes("@")) {
-  //     setErrorMessagesEmail("Email is invalid");
-  //   } else {
-  //     setErrorMessagesEmail("");
-  //   }
-
-  //   if (password.length < 1) {
-  //     setErrorMessagesPassword("Password is required");
-  //   } else if (password.length < 6) {
-  //     setErrorMessagesPassword("Password must be at least 6 characters");
-  //   } else {
-  //     setErrorMessagesPassword("");
-  //   }
-
-  //   if (email === "bhojrajmishra4@gmail.com" && password === "123456") {
-  //     setLoginMessage("Login Successful");
-
-  //     localStorage.setItem("isLoggedIn", "true");
-
-  //     setTimeout(() => {
-  //       navigate("/sell");
-  //     }, 2000);
-  //   } else {
-  //     setLoginMessage("Login Failed");
-  //   }
-  // };
+  const [loading, setLoading] = useState(false);
 
   const checkLogin = () => {
     const getLoggedIn = localStorage.getItem("isLoggedIn");
@@ -64,16 +34,21 @@ const Login = () => {
           <Form
             layout="vertical"
             onFinish={(values) => {
+              setLoading(true);
               if (
                 values.email === "bhojrajmishra4@gmail.com" &&
                 values.password === "123456"
               ) {
                 localStorage.setItem("isLoggedIn", "true");
+                message.success("Login Successful please wait");
+
                 setTimeout(() => {
                   navigate("/sell");
+                  setLoading(false);
                 }, 2000);
               } else {
-                alert("Invalid credentials");
+                message.error("Invalid Credentials");
+                setLoading(false);
               }
             }}
           >
@@ -93,9 +68,11 @@ const Login = () => {
             >
               <Input.Password />
             </Form.Item>
-            <Button type="primary" htmlType="submit">
-              Login
-            </Button>
+            <Spin spinning={loading}>
+              <Button type="primary" htmlType="submit">
+                Login
+              </Button>
+            </Spin>
           </Form>
         </div>
       </div>
