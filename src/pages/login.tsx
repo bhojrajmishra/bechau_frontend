@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Form, Input, message, Spin } from "antd";
+import { FaKey } from "react-icons/fa6";
 
 const Login = () => {
   const emailRef = useRef<any>(null);
@@ -29,7 +30,10 @@ const Login = () => {
     <>
       <div className=" h-screen flex items-center justify-center">
         <div className="shadow-2xl p-10 rounded-2xl w-[450px]">
-          <div className="font-semibold mb-2">Login to thrift nepal</div>
+          <div className="font-semibold mb-2 flex">
+            <FaKey className="inline-block mr-2 text-blue-600" />
+            Login to thrift nepal
+          </div>
 
           <Form
             layout="vertical"
